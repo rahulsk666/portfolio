@@ -1,15 +1,18 @@
-import React from "react";
 import { Github, Linkedin, Mail } from "lucide-react";
+
+const EMAIL = "rahulsunilkumar001@gmail.com";
+const GITHUB = "https://github.com/rahulsk666";
+const LINKEDIN = "https://linkedin.com/in/rahulskumar001";
+
+const quickLinks = [
+  { id: "hero", label: "Home" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "about", label: "About" },
+];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   const handleDownload = () => {
     const link = document.createElement("a");
@@ -25,30 +28,33 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
-            <h3 className="text-2xl font-bold mb-4">Rahul S Kumar</h3>
+            <h2 className="text-2xl font-bold mb-4">Rahul S Kumar</h2>
             <p className="text-gray-300 mb-6 max-w-md">
               Full Stack Developer passionate about creating amazing web
               experiences and solving complex problems with elegant solutions.
             </p>
             <div className="flex space-x-4">
               <a
-                href="https://github.com/rahulsk666"
+                href={GITHUB}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub profile"
                 className="text-gray-300 hover:text-white transition-colors"
               >
                 <Github size={24} />
               </a>
               <a
-                href="https://linkedin.com/in/rahulskumar001"
+                href={LINKEDIN}
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
                 className="text-gray-300 hover:text-white transition-colors"
               >
                 <Linkedin size={24} />
               </a>
               <a
-                href="mailto:rahulsunilkumar001@gmail.com"
+                href={`mailto:${EMAIL}`}
+                aria-label="Email Rahul S Kumar"
                 className="text-gray-300 hover:text-white transition-colors"
               >
                 <Mail size={24} />
@@ -57,61 +63,39 @@ const Footer = () => {
           </div>
 
           <div>
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+            <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
-              <li>
-                <button
-                  onClick={() => scrollToSection("hero")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  Home
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("projects")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  Projects
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("skills")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  Skills
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => scrollToSection("about")}
-                  className="text-gray-300 hover:text-white transition-colors"
-                >
-                  About
-                </button>
-              </li>
+              {quickLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    href={`#${link.id}`}
+                    className="text-gray-300 hover:text-white transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h4 className="text-lg font-semibold mb-4">Contact</h4>
+            <h3 className="text-lg font-semibold mb-4">Contact</h3>
             <ul className="space-y-2">
               <li>
                 <a
-                  href="mailto:rahulsunilkumar001@gmail.com"
+                  href={`mailto:${EMAIL}`}
                   className="text-gray-300 hover:text-white transition-colors"
                 >
-                  rahulsunilkumar001@gmail.com
+                  {EMAIL}
                 </a>
               </li>
               <li>
-                <button
-                  onClick={() => scrollToSection("contact")}
+                <a
+                  href="#contact"
                   className="text-gray-300 hover:text-white transition-colors"
                 >
                   Contact Form
-                </button>
+                </a>
               </li>
               <li>
                 <button
@@ -128,7 +112,7 @@ const Footer = () => {
         <div className="border-t border-gray-800 mt-8 pt-8 text-center">
           <p className="text-gray-300">
             © {currentYear} Rahul S Kumar. All rights reserved. Built with React
-            & Tailwind CSS.
+            &amp; Tailwind CSS.
           </p>
         </div>
       </div>
