@@ -1,8 +1,69 @@
 import React, { useRef, useState } from "react";
 import { Mail, Github, Linkedin } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
+
+const EMAIL = "rahulsunilkumar001@gmail.com";
+
+const contactLinks = [
+  {
+    icon: Mail,
+    title: "Email",
+    content: EMAIL,
+    link: `mailto:${EMAIL}`,
+  },
+  {
+    icon: Github,
+    title: "GitHub",
+    content: "github.com/rahulsk666",
+    link: "https://github.com/rahulsk666",
+  },
+  {
+    icon: Linkedin,
+    title: "LinkedIn",
+    content: "linkedin.com/in/rahulskumar001",
+    link: "https://linkedin.com/in/rahulskumar001",
+  },
+];
+
+const formFields = [
+  {
+    name: "name",
+    label: "Name",
+    type: "text",
+    placeholder: "Your name",
+  },
+  {
+    name: "email",
+    label: "Email",
+    type: "email",
+    placeholder: "your.email@example.com",
+  },
+  {
+    name: "subject",
+    label: "Subject",
+    type: "text",
+    placeholder: "What's this about?",
+  },
+] as const;
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.3 },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6 },
+  },
+};
 
 const Contact = () => {
   const form = useRef<HTMLFormElement | null>(null);
@@ -53,27 +114,6 @@ const Contact = () => {
       );
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-      },
-    },
-  };
-
   return (
     <section id="contact" className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -116,28 +156,9 @@ const Contact = () => {
               whileInView="visible"
               viewport={{ once: true }}
             >
-              {[
-                {
-                  icon: Mail,
-                  title: "Email",
-                  content: "rahulsk666@gmail.com",
-                  link: "mailto:rahulsk666@gmail.com",
-                },
-                {
-                  icon: Github,
-                  title: "GitHub",
-                  content: "github.com/rahulsk666",
-                  link: "https://github.com/rahulsk666",
-                },
-                {
-                  icon: Linkedin,
-                  title: "LinkedIn",
-                  content: "linkedin.com/in/rahulskumar001",
-                  link: "https://linkedin.com/in/rahulskumar001",
-                },
-              ].map((contact, index) => (
+              {contactLinks.map((contact) => (
                 <motion.div
-                  key={index}
+                  key={contact.title}
                   className="flex items-center space-x-4"
                   variants={itemVariants}
                   whileHover={{ x: 10 }}
@@ -186,26 +207,7 @@ const Contact = () => {
             viewport={{ once: true }}
           >
             <form ref={form} onSubmit={handleSubmit} className="space-y-6">
-              {[
-                {
-                  name: "name",
-                  label: "Name",
-                  type: "text",
-                  placeholder: "Your name",
-                },
-                {
-                  name: "email",
-                  label: "Email",
-                  type: "email",
-                  placeholder: "your.email@example.com",
-                },
-                {
-                  name: "subject",
-                  label: "Subject",
-                  type: "text",
-                  placeholder: "What's this about?",
-                },
-              ].map((field, index) => (
+              {formFields.map((field, index) => (
                 <motion.div
                   key={field.name}
                   initial={{ opacity: 0, y: 20 }}

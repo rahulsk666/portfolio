@@ -1,5 +1,28 @@
 import { motion } from "framer-motion";
 
+const stats = [
+  {
+    number: "3+",
+    title: "Years at QBurst",
+    description: "Leading frontend initiatives and mentoring teams",
+  },
+  {
+    number: "15+",
+    title: "Projects Delivered",
+    description: "From PWAs to enterprise applications",
+  },
+  {
+    number: "10+",
+    title: "Technologies",
+    description: "Full-stack expertise across modern frameworks",
+  },
+  {
+    number: "5+",
+    title: "Team Members",
+    description: "Successfully mentored and led junior developers",
+  },
+];
+
 const About = () => {
   const handleDownload = () => {
     const link = document.createElement("a");
@@ -9,6 +32,7 @@ const About = () => {
     link.click();
     document.body.removeChild(link);
   };
+
   return (
     <section id="about" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -109,14 +133,19 @@ const About = () => {
             viewport={{ once: true }}
           >
             <div className="relative">
-              <motion.img
-                src="rahul.jpg"
-                alt="Rahul S Kumar"
-                className="rounded-2xl shadow-2xl w-full max-w-md mx-auto"
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-              />
-              <div className="absolute inset-0 bg-blue-600 opacity-10 rounded-2xl"></div>
+              <picture>
+                <source srcSet="/rahul.webp" type="image/webp" />
+                <img
+                  src="/rahul.jpg"
+                  alt="Rahul S Kumar"
+                  width={800}
+                  height={1201}
+                  loading="lazy"
+                  decoding="async"
+                  className="rounded-2xl shadow-2xl w-full max-w-md mx-auto transition-transform duration-300 hover:scale-[1.02]"
+                />
+              </picture>
+              <div className="absolute inset-0 bg-blue-600 opacity-10 rounded-2xl pointer-events-none"></div>
             </div>
           </motion.div>
         </div>
@@ -128,30 +157,9 @@ const About = () => {
           transition={{ duration: 0.8, staggerChildren: 0.2 }}
           viewport={{ once: true }}
         >
-          {[
-            {
-              number: "3+",
-              title: "Years at QBurst",
-              description: "Leading frontend initiatives and mentoring teams",
-            },
-            {
-              number: "15+",
-              title: "Projects Delivered",
-              description: "From PWAs to enterprise applications",
-            },
-            {
-              number: "10+",
-              title: "Technologies",
-              description: "Full-stack expertise across modern frameworks",
-            },
-            {
-              number: "5+",
-              title: "Team Members",
-              description: "Successfully mentored and led junior developers",
-            },
-          ].map((stat, index) => (
+          {stats.map((stat, index) => (
             <motion.div
-              key={index}
+              key={stat.title}
               className="text-center"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
