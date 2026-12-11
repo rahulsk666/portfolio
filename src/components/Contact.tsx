@@ -15,7 +15,7 @@ const Contact = () => {
   });
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -35,19 +35,21 @@ const Contact = () => {
         form.current,
         {
           publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-        }
+        },
       )
       .then(
         () => {
           toast.success(
-            "Thank you for your message! I'll get back to you soon."
+            "Thank you for your message! I'll get back to you soon.",
           );
           setFormData({ name: "", email: "", subject: "", message: "" });
         },
         (error) => {
-          toast.error(error);
+          toast.error(
+            error.text || "An error occurred while sending your message.",
+          );
           console.log(error);
-        }
+        },
       );
   };
 
