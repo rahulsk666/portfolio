@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.rahulskumar.online/sitemap.xml
+Sitemap: https://www.rahulskumar.com/sitemap.xml
