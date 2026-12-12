@@ -8,11 +8,16 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.next
+out
 dist
 dist-ssr
 *.local
 .env
 .env.*
+!.env.example
+next-env.d.ts
+*.tsbuildinfo
 
 # Editor directories and files
 .vscode/*

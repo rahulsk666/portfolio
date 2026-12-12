@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Rahul S Kumar logo">
+  <rect width="1024" height="1024" rx="210" fill="#181818"/>
+
+  <!-- head -->
+  <circle cx="512" cy="380" r="102" fill="#E9E9E9"/>
+
+  <!-- headphones band -->
+  <path d="M 366 438 A 146 146 0 0 1 658 438" fill="none" stroke="#C8F53F" stroke-width="36" stroke-linecap="round"/>
+  <rect x="336" y="352" width="44" height="108" rx="22" fill="#C8F53F"/>
+  <rect x="644" y="352" width="44" height="108" rx="22" fill="#C8F53F"/>
+
+  <!-- shoulders / torso -->
+  <path d="M 318 738 C 318 652 382 610 466 604 L 562 604 L 562 664 L 352 664 L 352 738 Z" fill="#E9E9E9"/>
+  <!-- right arm -->
+  <path d="M 660 664 L 704 664 C 728 664 738 688 732 718 L 722 788 L 662 808 Z" fill="#E9E9E9"/>
+
+  <!-- laptop screen -->
+  <path d="M 368 640 L 662 640 L 642 806 L 390 806 Z" fill="#C8F53F" stroke="#181818" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M 392 672 L 638 672" stroke="#181818" stroke-width="14" stroke-linecap="round"/>
+  <!-- laptop base -->
+  <path d="M 352 806 L 680 806 L 702 848 L 330 848 Z" fill="#E9E9E9"/>
+
+  <!-- prompt -->
+  <path d="M 588 520 L 636 558 L 588 596" fill="none" stroke="#C8F53F" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 652 596 L 704 596" stroke="#C8F53F" stroke-width="28" stroke-linecap="round"/>
+
+  <!-- braces -->
+  <path d="M 772 494 C 752 494 754 512 754 528 C 754 544 744 550 732 556 C 744 562 754 568 754 584 C 754 600 752 618 772 618" fill="none" stroke="#C8F53F" stroke-width="18" stroke-linecap="round"/>
+  <path d="M 822 494 C 842 494 840 512 840 528 C 840 544 850 550 862 556 C 850 562 840 568 840 584 C 840 600 842 618 822 618" fill="none" stroke="#C8F53F" stroke-width="18" stroke-linecap="round"/>
+</svg>
