@@ -1,37 +1,7 @@
 import { motion, type Variants } from "framer-motion";
-import { Database, Settings, Monitor, Briefcase, User } from "lucide-react";
-
-const skillCategories = [
-  {
-    title: "Frontend Development",
-    icon: Monitor,
-    color: "from-blue-500 to-cyan-500",
-    skills: ["React.js", "Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
-  },
-  {
-    title: "Backend Development",
-    icon: Database,
-    color: "from-green-500 to-emerald-500",
-    skills: ["Laravel", "PHP", "Express.js", "RESTful APIs"],
-  },
-  {
-    title: "Databases & Tools",
-    icon: Settings,
-    color: "from-purple-500 to-pink-500",
-    skills: ["PostgreSQL", "MongoDB", "Git", "Docker", "Firebase"],
-  },
-  {
-    title: "Leadership & Soft Skills",
-    icon: User,
-    color: "from-orange-500 to-red-500",
-    skills: [
-      "Team Leadership",
-      "Mentoring",
-      "Code Review",
-      "Project Management",
-    ],
-  },
-];
+import { Briefcase } from "lucide-react";
+import { appCopy } from "@/content/appCopy";
+import { skillCategories, skillHighlights } from "@/content/siteData";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -51,6 +21,8 @@ const itemVariants: Variants = {
 };
 
 const Skills = () => {
+  const copy = appCopy.skills;
+
   return (
     <section
       id="skills"
@@ -66,13 +38,13 @@ const Skills = () => {
         >
           <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
             <Briefcase className="w-4 h-4" />
-            Technical Expertise
+            {copy.badge}
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Skills &amp; Technologies
+            {copy.title}
           </h2>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            My core technical competencies across the full development stack
+            {copy.subtitle}
           </p>
         </motion.div>
 
@@ -127,18 +99,23 @@ const Skills = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <div className="text-center p-6 bg-white rounded-xl shadow-md">
-            <div className="text-3xl font-bold text-blue-600 mb-2">3+</div>
-            <div className="text-gray-600">Years Experience</div>
-          </div>
-          <div className="text-center p-6 bg-white rounded-xl shadow-md">
-            <div className="text-3xl font-bold text-green-600 mb-2">15+</div>
-            <div className="text-gray-600">Technologies</div>
-          </div>
-          <div className="text-center p-6 bg-white rounded-xl shadow-md">
-            <div className="text-3xl font-bold text-purple-600 mb-2">10+</div>
-            <div className="text-gray-600">Projects Delivered</div>
-          </div>
+          {skillHighlights.map((highlight, index) => (
+            <div
+              key={highlight.title}
+              className="text-center p-6 bg-white rounded-xl shadow-md"
+            >
+              <div
+                className={`text-3xl font-bold mb-2 ${
+                  ["text-blue-600", "text-green-600", "text-purple-600"][
+                    index % 3
+                  ]
+                }`}
+              >
+                {highlight.number}
+              </div>
+              <div className="text-gray-600">{highlight.title}</div>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>
