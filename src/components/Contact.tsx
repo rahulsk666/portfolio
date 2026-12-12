@@ -1,52 +1,9 @@
-import React, { useRef, useState } from "react";
-import { Mail, Github, Linkedin } from "lucide-react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { motion, type Variants } from "framer-motion";
 import { toast } from "sonner";
 import emailjs from "@emailjs/browser";
-
-const EMAIL = "rahulsunilkumar001@gmail.com";
-
-const contactLinks = [
-  {
-    icon: Mail,
-    title: "Email",
-    content: EMAIL,
-    link: `mailto:${EMAIL}`,
-  },
-  {
-    icon: Github,
-    title: "GitHub",
-    content: "github.com/rahulsk666",
-    link: "https://github.com/rahulsk666",
-  },
-  {
-    icon: Linkedin,
-    title: "LinkedIn",
-    content: "linkedin.com/in/rahulskumar001",
-    link: "https://linkedin.com/in/rahulskumar001",
-  },
-];
-
-const formFields = [
-  {
-    name: "name",
-    label: "Name",
-    type: "text",
-    placeholder: "Your name",
-  },
-  {
-    name: "email",
-    label: "Email",
-    type: "email",
-    placeholder: "your.email@example.com",
-  },
-  {
-    name: "subject",
-    label: "Subject",
-    type: "text",
-    placeholder: "What's this about?",
-  },
-] as const;
+import { appCopy } from "@/content/appCopy";
+import { contactLinks } from "@/content/siteData";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -65,27 +22,21 @@ const itemVariants: Variants = {
   },
 };
 
-const Contact = () => {
-  const form = useRef<HTMLFormElement | null>(null);
+const emptyForm = { name: "", email: "", subject: "", message: "" };
 
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+const Contact = () => {
+  const copy = appCopy.contact;
+  const form = useRef<HTMLFormElement | null>(null);
+  const [formData, setFormData] = useState(emptyForm);
 
   const handleInputChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
 
     if (!form.current) return;
@@ -94,21 +45,15 @@ const Contact = () => {
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         form.current,
-        {
-          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-        },
+        { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY },
       )
       .then(
         () => {
-          toast.success(
-            "Thank you for your message! I'll get back to you soon.",
-          );
-          setFormData({ name: "", email: "", subject: "", message: "" });
+          toast.success(copy.success);
+          setFormData(emptyForm);
         },
         (error) => {
-          toast.error(
-            error.text || "An error occurred while sending your message.",
-          );
+          toast.error(error.text || copy.error);
           console.log(error);
         },
       );
@@ -125,11 +70,10 @@ const Contact = () => {
           viewport={{ once: true }}
         >
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Get In Touch
+            {copy.title}
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            I'm always open to discussing new opportunities, interesting
-            projects, or collaboration on innovative solutions.
+            {copy.subtitle}
           </p>
         </motion.div>
 
@@ -141,13 +85,9 @@ const Contact = () => {
             viewport={{ once: true }}
           >
             <h3 className="text-2xl font-bold text-gray-900 mb-6">
-              Let's Connect
+              {copy.connectTitle}
             </h3>
-            <p className="text-gray-600 mb-8">
-              Whether you're looking for a Full-Stack Developer, need technical
-              expertise, or want to discuss potential collaborations, I'd love
-              to hear from you!
-            </p>
+            <p className="text-gray-600 mb-8">{copy.intro}</p>
 
             <motion.div
               className="space-y-6"
@@ -171,9 +111,9 @@ const Contact = () => {
                       {contact.title}
                     </h4>
                     <a
-                      href={contact.link}
+                      href={contact.href}
                       target={
-                        contact.link.startsWith("http") ? "_blank" : undefined
+                        contact.href.startsWith("http") ? "_blank" : undefined
                       }
                       rel="noopener noreferrer"
                       className="text-blue-600 hover:text-blue-800"
@@ -187,14 +127,14 @@ const Contact = () => {
 
             <div className="mt-8 p-6 bg-blue-50 rounded-lg">
               <h4 className="font-semibold text-gray-900 mb-2">
-                Current Status
+                {copy.statusTitle}
               </h4>
               <p className="text-gray-600 text-sm">
-                🟢 Available for freelance projects and full-time opportunities
-                <br />
-                📍 Based in India, open to remote work
-                <br />
-                💼 Currently at QBurst as a Frontend Developer
+                {copy.status.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </p>
             </div>
           </motion.div>
@@ -207,7 +147,7 @@ const Contact = () => {
             viewport={{ once: true }}
           >
             <form ref={form} onSubmit={handleSubmit} className="space-y-6">
-              {formFields.map((field, index) => (
+              {copy.fields.map((field, index) => (
                 <motion.div
                   key={field.name}
                   initial={{ opacity: 0, y: 20 }}
@@ -242,20 +182,20 @@ const Contact = () => {
                 viewport={{ once: true }}
               >
                 <label
-                  htmlFor="message"
+                  htmlFor={copy.message.name}
                   className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  Message
+                  {copy.message.label}
                 </label>
                 <motion.textarea
-                  id="message"
-                  name="message"
+                  id={copy.message.name}
+                  name={copy.message.name}
                   value={formData.message}
                   onChange={handleInputChange}
                   required
                   rows={5}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                  placeholder="Tell me about your project or opportunity!"
+                  placeholder={copy.message.placeholder}
                   whileFocus={{ scale: 1.02 }}
                 />
               </motion.div>
@@ -270,7 +210,7 @@ const Contact = () => {
                 transition={{ duration: 0.5, delay: 0.4 }}
                 viewport={{ once: true }}
               >
-                Send Message
+                {copy.submit}
               </motion.button>
             </form>
           </motion.div>

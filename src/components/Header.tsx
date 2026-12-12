@@ -1,20 +1,10 @@
-import React from "react";
-import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
-
-const EMAIL = "rahulsunilkumar001@gmail.com";
-const GITHUB = "https://github.com/rahulsk666";
-const LINKEDIN = "https://linkedin.com/in/rahulskumar001";
-
-const navLinks = [
-  { id: "hero", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
-];
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { appCopy } from "@/content/appCopy";
+import { navLinks, socialLinks } from "@/content/siteData";
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
@@ -23,7 +13,7 @@ const Header = () => {
         <div className="flex justify-between items-center py-4">
           <div className="flex-shrink-0">
             <span className="text-2xl font-bold text-gray-900">
-              Rahul S Kumar
+              {appCopy.profile.name}
             </span>
           </div>
 
@@ -44,31 +34,18 @@ const Header = () => {
 
           {/* Social Links */}
           <div className="hidden md:flex items-center space-x-4">
-            <a
-              href={GITHUB}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile"
-              className="text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href={LINKEDIN}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              className="text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href={`mailto:${EMAIL}`}
-              aria-label="Email Rahul S Kumar"
-              className="text-gray-600 hover:text-gray-900 transition-colors"
-            >
-              <Mail size={20} />
-            </a>
+            {socialLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                className="text-gray-600 hover:text-gray-900 transition-colors"
+              >
+                <link.icon size={20} />
+              </a>
+            ))}
           </div>
 
           {/* Mobile menu button */}
@@ -101,31 +78,20 @@ const Header = () => {
                 </a>
               ))}
               <div className="flex space-x-4 px-3 py-2">
-                <a
-                  href={GITHUB}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile"
-                  className="text-gray-600 hover:text-gray-900"
-                >
-                  <Github size={20} />
-                </a>
-                <a
-                  href={LINKEDIN}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="text-gray-600 hover:text-gray-900"
-                >
-                  <Linkedin size={20} />
-                </a>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  aria-label="Email Rahul S Kumar"
-                  className="text-gray-600 hover:text-gray-900"
-                >
-                  <Mail size={20} />
-                </a>
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target={
+                      link.href.startsWith("http") ? "_blank" : undefined
+                    }
+                    rel="noopener noreferrer"
+                    aria-label={link.label}
+                    className="text-gray-600 hover:text-gray-900"
+                  >
+                    <link.icon size={20} />
+                  </a>
+                ))}
               </div>
             </div>
           </div>

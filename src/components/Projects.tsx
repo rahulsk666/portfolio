@@ -8,74 +8,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-
-const projects = [
-  {
-    id: 1,
-    title: "SpendLux - Expense Tracker",
-    description:
-      "A Progressive Web App for expense tracking with real-time analytics, built using Next.js, Supabase for backend, and Recharts for data visualization.",
-    image:
-      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop&auto=format&q=70",
-    techStack: ["Next.js", "Supabase", "Recharts", "PWA", "TailwindCSS"],
-    githubUrl: "https://github.com/rahulsk666",
-    demoUrl: "#",
-    category: "Full Stack",
-    year: "2024",
-  },
-  {
-    id: 2,
-    title: "SoccerQ - Tournament Manager",
-    description:
-      "Mobile-focused web application for soccer tournament management with team registration, match scheduling, and live score updates using React and Redux.",
-    image:
-      "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&h=400&fit=crop&auto=format&q=70",
-    techStack: ["React.js", "Redux", "Mobile-First", "JavaScript"],
-    githubUrl: "https://github.com/rahulsk666",
-    demoUrl: "#",
-    category: "Frontend",
-    year: "2023",
-  },
-  {
-    id: 3,
-    title: "ProductCMS - E-commerce Manager",
-    description:
-      "Laravel-based content management system for e-commerce platforms with product catalog management, inventory tracking, and admin dashboard.",
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop&auto=format&q=70",
-    techStack: ["Laravel", "PHP", "Bootstrap", "MySQL", "Admin Panel"],
-    githubUrl: "https://github.com/rahulsk666",
-    demoUrl: "#",
-    category: "Backend",
-    year: "2023",
-  },
-  {
-    id: 4,
-    title: "Hackathon Management Platform",
-    description:
-      "Full-stack platform for managing hackathon events with participant registration, team formation, project submission, and judging system.",
-    image:
-      "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=600&h=400&fit=crop&auto=format&q=70",
-    techStack: ["Next.js", "MongoDB", "Node.js", "TypeScript"],
-    githubUrl: "https://github.com/rahulsk666",
-    demoUrl: "#",
-    category: "Full Stack",
-    year: "2024",
-  },
-  {
-    id: 5,
-    title: "Staff Management System",
-    description:
-      "Laravel-based admin interface for comprehensive staff management and inventory control with role-based access control and reporting features.",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=400&fit=crop&auto=format&q=70",
-    techStack: ["Laravel", "PHP", "MySQL", "Bootstrap", "RBAC"],
-    githubUrl: "https://github.com/rahulsk666",
-    demoUrl: "#",
-    category: "Backend",
-    year: "2022",
-  },
-];
+import { appCopy } from "@/content/appCopy";
+import { projects } from "@/content/siteData";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -95,6 +29,8 @@ const itemVariants: Variants = {
 };
 
 const Projects = () => {
+  const copy = appCopy.projects;
+
   return (
     <section
       id="projects"
@@ -110,15 +46,13 @@ const Projects = () => {
         >
           <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium mb-4">
             <span className="w-2 h-2 bg-blue-500 rounded-full animate-pulse motion-reduce:animate-none"></span>
-            Featured Work
+            {copy.badge}
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
-            Projects &amp; Solutions
+            {copy.title}
           </h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            A collection of full-stack applications and systems I've built,
-            showcasing my expertise in modern web technologies and
-            problem-solving capabilities.
+            {copy.subtitle}
           </p>
         </motion.div>
 
@@ -170,9 +104,9 @@ const Projects = () => {
 
                 <CardContent className="pt-0 flex flex-col flex-1">
                   <div className="flex flex-wrap gap-2 mb-8">
-                    {project.techStack.map((tech, index) => (
+                    {project.techStack.map((tech) => (
                       <motion.span
-                        key={index}
+                        key={tech}
                         className="px-3 py-1 bg-gradient-to-r from-blue-50 to-indigo-50 text-blue-700 text-xs rounded-full border border-blue-200 font-medium"
                         whileHover={{ scale: 1.05 }}
                       >
@@ -181,40 +115,44 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  <div className="flex gap-3 mt-auto">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex-1"
-                      asChild
-                    >
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <Github className="w-4 h-4 mr-2" />
-                        Code
-                      </a>
-                    </Button>
-
-                    {project.demoUrl !== "#" && (
-                      <Button
-                        size="sm"
-                        className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600"
-                        asChild
-                      >
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                  {(project.githubUrl || project.demoUrl) && (
+                    <div className="flex gap-3 mt-auto">
+                      {project.githubUrl && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="flex-1"
+                          asChild
                         >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          Demo
-                        </a>
-                      </Button>
-                    )}
-                  </div>
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Github className="w-4 h-4 mr-2" />
+                            {copy.codeLabel}
+                          </a>
+                        </Button>
+                      )}
+
+                      {project.demoUrl && (
+                        <Button
+                          size="sm"
+                          className="flex-1 bg-gradient-to-r from-blue-500 to-indigo-600"
+                          asChild
+                        >
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            {copy.demoLabel}
+                          </a>
+                        </Button>
+                      )}
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </motion.div>
@@ -228,15 +166,13 @@ const Projects = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           viewport={{ once: true }}
         >
-          <p className="text-gray-600 mb-6">
-            Want to see more of my work or discuss a project?
-          </p>
+          <p className="text-gray-600 mb-6">{copy.footerText}</p>
           <Button
             size="lg"
             className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 px-8"
             asChild
           >
-            <a href="#contact">Get In Touch</a>
+            <a href="#contact">{copy.footerCta}</a>
           </Button>
         </motion.div>
       </div>
