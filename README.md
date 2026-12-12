@@ -1,7 +1,7 @@
 # Rahul S Kumar — Portfolio
 
 Personal portfolio of **Rahul S Kumar**, Full Stack Product Engineer.
-Live at [www.rahulskumar.online](https://www.rahulskumar.online/).
+Live at [www.rahulskumar.com](https://www.rahulskumar.com/).
 
 ## Tech Stack
 
