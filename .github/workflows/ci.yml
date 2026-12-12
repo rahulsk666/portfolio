@@ -6,7 +6,7 @@ on:
 
 jobs:
   quality-checks:
-    name: Lint & Typecheck
+    name: Lint, Typecheck & Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,4 +16,9 @@ jobs:
           cache: "npm"
       - run: npm ci
       - run: npm run lint
-      - run: npx tsc --noEmit
+      - run: npm run typecheck
+      - run: npm run build
+        env:
+          NEXT_PUBLIC_EMAILJS_SERVICE_ID: ci_service_id
+          NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ci_template_id
+          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ci_public_key

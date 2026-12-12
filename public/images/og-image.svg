@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <rect x="26" y="26" width="1148" height="578" rx="16" fill="none" stroke="#242424" stroke-width="2"/>
+
+  <!-- logo tile -->
+  <g transform="translate(72,64) scale(0.053)">
+    <rect width="1024" height="1024" rx="210" fill="#181818"/>
+    <circle cx="512" cy="380" r="102" fill="#E9E9E9"/>
+    <path d="M 366 438 A 146 146 0 0 1 658 438" fill="none" stroke="#C8F53F" stroke-width="36" stroke-linecap="round"/>
+    <rect x="336" y="352" width="44" height="108" rx="22" fill="#C8F53F"/>
+    <rect x="644" y="352" width="44" height="108" rx="22" fill="#C8F53F"/>
+    <path d="M 318 738 C 318 652 382 610 466 604 L 562 604 L 562 664 L 352 664 L 352 738 Z" fill="#E9E9E9"/>
+    <path d="M 660 664 L 704 664 C 728 664 738 688 732 718 L 722 788 L 662 808 Z" fill="#E9E9E9"/>
+    <path d="M 368 640 L 662 640 L 642 806 L 390 806 Z" fill="#C8F53F" stroke="#181818" stroke-width="22" stroke-linejoin="round"/>
+    <path d="M 392 672 L 638 672" stroke="#181818" stroke-width="14" stroke-linecap="round"/>
+    <path d="M 352 806 L 680 806 L 702 848 L 330 848 Z" fill="#E9E9E9"/>
+    <path d="M 588 520 L 636 558 L 588 596" fill="none" stroke="#C8F53F" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 652 596 L 704 596" stroke="#C8F53F" stroke-width="28" stroke-linecap="round"/>
+    <path d="M 772 494 C 752 494 754 512 754 528 C 754 544 744 550 732 556 C 744 562 754 568 754 584 C 754 600 752 618 772 618" fill="none" stroke="#C8F53F" stroke-width="18" stroke-linecap="round"/>
+    <path d="M 822 494 C 842 494 840 512 840 528 C 840 544 850 550 862 556 C 850 562 840 568 840 584 C 840 600 842 618 822 618" fill="none" stroke="#C8F53F" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <text x="138" y="98" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#F5F5F5">Rahul S Kumar</text>
+  <text x="300" y="98" font-family="Menlo, Courier New, monospace" font-size="14" letter-spacing="2" fill="#A1A1A1">// DEV</text>
+  <text x="1128" y="98" text-anchor="end" font-family="Menlo, Courier New, monospace" font-size="14" letter-spacing="2" fill="#A1A1A1">RAHULSKUMAR.COM</text>
+
+  <!-- eyebrow -->
+  <text x="72" y="208" font-family="Menlo, Courier New, monospace" font-size="16" letter-spacing="4" fill="#C8F53F">FULL STACK PRODUCT ENGINEER</text>
+
+  <!-- headline -->
+  <text x="72" y="300" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-2.5" fill="#F5F5F5">Full Stack Engineer</text>
+  <text x="72" y="376" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-2.5" fill="#F5F5F5">building scalable</text>
+  <text x="72" y="452" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-2.5" fill="#C8F53F">web systems.</text>
+
+  <line x1="72" y1="510" x2="1128" y2="510" stroke="#242424" stroke-width="2"/>
+
+  <text x="72" y="558" font-family="Menlo, Courier New, monospace" font-size="14" letter-spacing="1.5" fill="#A1A1A1">REACT · NEXT.JS · TYPESCRIPT · PYTHON · POSTGRESQL</text>
+  <circle cx="987" cy="553" r="5" fill="#C8F53F"/>
+  <text x="1002" y="558" font-family="Menlo, Courier New, monospace" font-size="13" letter-spacing="1.5" fill="#A1A1A1">OPEN TO WORK</text>
+</svg>

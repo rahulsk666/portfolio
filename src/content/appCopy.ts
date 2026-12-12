@@ -1,100 +1,156 @@
 export const appCopy = {
-  profile: {
-    name: "Rahul S Kumar",
-    role: "Full Stack Product Engineer",
-    headline:
-      "Software Developer | Full-Stack & Mobile | Product Builder | Aspiring Forward Deployed Engineer",
+  header: {
+    brandSuffix: "// Dev",
+    hireCta: "Hire Me",
+    menuOpen: "Open menu",
+    menuClose: "Close menu",
+    navAria: "Primary",
+    mobileNavAria: "Mobile",
+    themeToLight: "Switch to light theme",
+    themeToDark: "Switch to dark theme",
+    skipToContent: "Skip to content",
   },
   hero: {
-    greeting: "Hi, I'm",
+    availability: "Available for full-time & freelance",
+    aspiration: "Aspiring Forward Deployed Engineer",
+    headline: "Full Stack Engineer building scalable web systems.",
     summary:
-      "4+ years designing, building, and scaling AI-enabled web and mobile products from concept to production. I combine product thinking, UI/UX sensibility, and full-stack engineering across React, Next.js, React Native, TypeScript, and Python/FastAPI to ship secure, accessible, high-impact software.",
-    primaryCta: { label: "View My Work", href: "#projects" },
-    secondaryCta: { label: "Get In Touch", href: "#contact" },
+      "I'm a Full Stack Product Engineer with 4+ years of production experience across React, Next.js, TypeScript, Python/FastAPI and PostgreSQL. I currently freelance, shipping AI-enabled web and mobile products end to end, and I'm open to full-time roles.",
+    primaryCta: "View Selected Work",
+    secondaryCta: "Start a Conversation",
+    profileCard: {
+      eyebrow: "System // Profile",
+      location: "IN / Remote",
+      stackLabel: "Core Production Stack",
+      currentPrefix: "Current:",
+      currentRole: "Freelance Full Stack Product Engineer",
+      featuredCaseStudy: "Featured Case Study",
+      ariaLabel: "Profile summary",
+    },
   },
-  projects: {
-    badge: "Featured Work",
-    title: "Projects & Solutions",
-    subtitle:
-      "A collection of full-stack applications and systems I've built, showcasing my expertise in modern web technologies and problem-solving capabilities.",
-    footerText: "Want to see more of my work or discuss a project?",
-    footerCta: "Get In Touch",
-    codeLabel: "Code",
-    demoLabel: "Demo",
+  work: {
+    label: "Selected Work // 2023–2026",
+    title: "Projects & Systems",
+    description:
+      "Production products across web, mobile and backend systems. Every project links to a case study with the engineering decisions behind it.",
+    filtersAria: "Filter projects by category",
+    featuredPrefix: "Featured",
+    readCaseStudy: "Read Case Study",
+    sourceCode: "Source Code",
+    code: "Code",
+    empty: "No projects in this category yet.",
+    viewCaseStudy: "View case study",
   },
-  skills: {
-    badge: "Technical Expertise",
-    title: "Skills & Technologies",
-    subtitle: "My core technical competencies across the full development stack",
+  stack: {
+    label: "Technical Expertise",
+    title: "Stack & Capabilities",
   },
-  about: {
-    title: "About Me",
-    subtitle:
-      "Learn more about my journey as a Full Stack Product Engineer and product builder.",
-    journeyTitle: "My Journey",
-    journey: [
-      "I'm a product-minded Full Stack Product Engineer with 4+ years of experience designing, building, and scaling AI-enabled web and mobile products from concept to production deployment.",
-      "Most recently I was a Senior Frontend Developer at Design Direct UK, owning end-to-end delivery across a cross-platform mobile app, an admin dashboard, and the brand website. Before that I freelanced with founders, taking products from ideation and UI/UX design to production with Next.js, React, TypeScript, and Supabase.",
-      "At QBurst I spent three years building scalable full-stack applications with React, TypeScript, Python, and PostgreSQL in Agile teams — creating reusable design systems, securing auth and RBAC, and mentoring junior engineers. I'm an AI-native practitioner, embedding AI workflows across ideation, design iteration, code generation, and quality checks.",
-    ],
+  experience: {
+    label: "Experience & Background",
+    title: "4+ Years Shipping Production Software",
+    summary:
+      "Since 2022 I have built AI-enabled web and mobile products end to end: React and Next.js interfaces, FastAPI services, PostgreSQL data models and the design systems that keep teams moving. I currently freelance and am open to full-time roles, with a growing focus on forward-deployed engineering.",
+    resumeCta: "Request Resume PDF",
     educationTitle: "Education",
     certificationsTitle: "Certifications",
     languagesTitle: "Languages",
-    resumeCta: "Download Resume",
-    avatarAlt: "Rahul S Kumar",
   },
-  contact: {
-    title: "Get In Touch",
-    subtitle:
-      "I'm always open to discussing new opportunities, interesting projects, or collaboration on innovative solutions.",
-    connectTitle: "Let's Connect",
-    intro:
-      "Whether you're looking for a Full Stack Product Engineer, need technical expertise, or want to discuss potential collaborations, I'd love to hear from you!",
-    statusTitle: "Current Status",
-    status: [
-      "🟢 Available for freelance projects and full-time opportunities",
-      "📍 Based in Thrissur, Kerala, open to remote work (EST overlap)",
-      "💼 Currently freelancing as a Full Stack Product Engineer",
+  connect: {
+    label: "Let's Connect",
+    title: "Open for Roles & Freelance",
+    description:
+      "Whether you need a Full Stack Product Engineer, a frontend specialist or a technical partner for your next product, send a note. I read everything.",
+  },
+  contactForm: {
+    nameLabel: "Your Name",
+    namePlaceholder: "Alex Rivera",
+    emailLabel: "Email Address",
+    emailPlaceholder: "alex@company.com",
+    inquiryLabel: "Inquiry Type",
+    inquiryTypes: [
+      "Full-time role",
+      "Freelance project",
+      "Consulting",
+      "Something else",
     ],
-    fields: [
-      {
-        name: "name",
-        label: "Name",
-        type: "text",
-        placeholder: "Your name",
-      },
-      {
-        name: "email",
-        label: "Email",
-        type: "email",
-        placeholder: "your.email@example.com",
-      },
-      {
-        name: "subject",
-        label: "Subject",
-        type: "text",
-        placeholder: "What's this about?",
-      },
-    ],
-    message: {
-      name: "message",
-      label: "Message",
-      placeholder: "Tell me about your project or opportunity!",
+    messageLabel: "Message",
+    messagePlaceholder: "Tell me about the team, timeline or product…",
+    responseNote: "Typical response < 24h",
+    submit: "Send Inquiry",
+    sending: "Sending",
+    success: "Thanks for reaching out. I'll reply within 24 hours.",
+    error: "Something went wrong. Please email me directly.",
+    notConfigured:
+      "The contact form is not configured yet. Email me directly instead.",
+  },
+  blogs: {
+    label: "Engineering Notes // Articles",
+    title: "Writing on Frontend, Backend & Systems.",
+    description:
+      "Practical notes from building production web applications: React performance, Next.js architecture, API design and mentoring engineers.",
+    published: "Published",
+    totalRead: "Total Read",
+    filtersAria: "Filter articles by category",
+    featuredPrefix: "Featured",
+    readArticle: "Read Article",
+    readSummary: "Read Summary",
+    minRead: "min read",
+    newsletter: {
+      label: "Stay Updated",
+      title: "Get new engineering notes in your inbox",
+      description:
+        "No spam — only practical write-ups on React, Next.js and backend systems.",
+      placeholder: "you@company.com",
+      submit: "Subscribe",
+      emailLabel: "Email address",
+      subject: "Subscribe to engineering notes",
+      bodyPrefix: "Please add",
+      bodySuffix: "to the engineering notes list.",
+      toast: "Opening your email client to confirm the subscription.",
     },
-    submit: "Send Message",
-    success: "Thank you for your message! I'll get back to you soon.",
-    error: "An error occurred while sending your message.",
+  },
+  blogDetail: {
+    back: "Back to Articles",
+    authorName: "Rahul S Kumar",
+    authorRole: "Full Stack Product Engineer",
+    authorInitials: "RK",
+    onThisPage: "On This Page",
+    keyTakeaway: "Key Takeaway",
+    nextArticle: "Next Article",
+    readNext: "Read Next",
+    copy: "Copy",
+    copied: "Copied",
+  },
+  caseStudy: {
+    back: "Back to Selected Work",
+    labelPrefix: "Case Study",
+    role: "Role",
+    year: "Year",
+    stack: "Stack",
+    sourceCode: "Source Code",
+    architectureLabel: "Architecture",
+    decisionsTitle: "Engineering Decisions",
+    nextProject: "Next Project",
+    exploreNext: "Explore Next Project",
   },
   footer: {
-    tagline:
-      "Full Stack Product Engineer passionate about building AI-enabled web and mobile products that solve real problems.",
-    quickLinksTitle: "Quick Links",
-    contactTitle: "Contact",
-    contactFormLabel: "Contact Form",
-    resumeLabel: "Download Resume",
-    rights: "All rights reserved.",
-    builtWith: "Built with React & Tailwind CSS.",
+    builtWith: "Built with precision",
+    navAria: "Footer",
   },
-};
+  notFound: {
+    label: "404 // Not Found",
+    title: "This page doesn't exist.",
+    description:
+      "The link may be broken, or the page moved. Head back home and pick up from the work.",
+    cta: "Back to Home",
+  },
+  error: {
+    label: "500 // Something broke",
+    title: "That didn't render as expected.",
+    description:
+      "An unexpected error occurred. Try again, or head back home.",
+    cta: "Try Again",
+  },
+} as const;
 
 export type AppCopy = typeof appCopy;
