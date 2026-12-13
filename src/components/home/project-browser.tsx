@@ -172,6 +172,7 @@ export function ProjectBrowser() {
               alt={featuredProject.imageAlt}
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
+              loading="eager"
               className="object-cover"
             />
           </Link>
