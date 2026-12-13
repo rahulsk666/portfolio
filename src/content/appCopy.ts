@@ -8,12 +8,18 @@ export const appCopy = {
     mobileNavAria: "Mobile",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
+    themeToSystem: "Use system theme",
     skipToContent: "Skip to content",
   },
   hero: {
     availability: "Available for full-time & freelance",
     aspiration: "Aspiring Forward Deployed Engineer",
-    headline: "Full Stack Engineer building scalable web systems.",
+    typewriterRoles: [
+      "Full Stack Engineer",
+      "Product Engineer",
+      "Frontend Engineer",
+    ],
+    headlineSuffix: "building scalable web systems.",
     summary:
       "I'm a Full Stack Product Engineer with 4+ years of production experience across React, Next.js, TypeScript, Python/FastAPI and PostgreSQL. I currently freelance, shipping AI-enabled web and mobile products end to end, and I'm open to full-time roles.",
     primaryCta: "View Selected Work",
