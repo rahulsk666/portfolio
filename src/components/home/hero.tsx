@@ -13,14 +13,11 @@ export function Hero() {
       <div className="container grid gap-12 py-14 lg:grid-cols-[1fr_400px] lg:items-center lg:gap-16 lg:py-24">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1.5 font-mono text-[10px] uppercase tracking-label text-muted-foreground">
-            <span
-              aria-hidden
-              className="h-1.5 w-1.5 rounded-full bg-lime"
-            />
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-lime" />
             {copy.availability}
           </p>
 
-          <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.06] tracking-tightest text-foreground sm:text-5xl lg:text-[62px]">
+          <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.3] tracking-tightest text-foreground sm:text-5xl lg:text-[62px] lg:leading-[1.2]">
             {copy.headline}
           </h1>
 

@@ -126,15 +126,14 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem={false}
-          themes={["dark", "light"]}
-          disableTransitionOnChange
+          enableSystem
         >
           <a
             href="#main"

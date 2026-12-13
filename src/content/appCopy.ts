@@ -8,6 +8,7 @@ export const appCopy = {
     mobileNavAria: "Mobile",
     themeToLight: "Switch to light theme",
     themeToDark: "Switch to dark theme",
+    themeToSystem: "Use system theme",
     skipToContent: "Skip to content",
   },
   hero: {
