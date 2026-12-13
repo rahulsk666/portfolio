@@ -4,6 +4,7 @@ import { profile } from "@/content/profile";
 import { socialLinks } from "@/content/site";
 import { featuredProject } from "@/content/projects";
 import { appCopy } from "@/content/appCopy";
+import { Typewriter } from "@/components/home/typewriter";
 
 export function Hero() {
   const copy = appCopy.hero;
@@ -17,8 +18,11 @@ export function Hero() {
             {copy.availability}
           </p>
 
-          <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.3] tracking-tightest text-foreground sm:text-5xl lg:text-[62px] lg:leading-[1.2]">
-            {copy.headline}
+          <h1 className="mt-6 max-w-3xl gap-0 text-4xl font-bold leading-[1.3] tracking-tightest text-foreground sm:text-5xl lg:text-[62px]">
+            <span className="block min-h-[2.6em] sm:min-h-[1.3em]">
+              <Typewriter words={copy.typewriterRoles} />
+            </span>
+            <span className="block">{copy.headlineSuffix}</span>
           </h1>
 
           <p className="mt-4 font-mono text-[11px] font-medium uppercase tracking-label text-accent">
