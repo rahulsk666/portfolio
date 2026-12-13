@@ -3,10 +3,13 @@ import { siteConfig } from "@/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: "/",
     name: siteConfig.name,
     short_name: siteConfig.name,
     description: siteConfig.description,
+    lang: "en",
     start_url: "/",
+    scope: "/",
     display: "standalone",
     background_color: "#0a0a0a",
     theme_color: "#0a0a0a",

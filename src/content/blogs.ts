@@ -27,10 +27,104 @@ export type BlogPost = {
   tags: string[];
   featured?: boolean;
   takeaway: string;
+  furtherReading?: {
+    label: string;
+    url: string;
+    author: string;
+  };
   sections: BlogSection[];
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "structuring-react-native-projects",
+    title: "Structuring a React Native Codebase That Scales",
+    excerpt:
+      "A practical folder structure for React Native apps: feature modules, navigation boundaries, a typed API layer and where shared UI actually belongs.",
+    category: "Frontend",
+    date: "2026-12-13",
+    dateLabel: "Dec 13, 2026",
+    readTime: 6,
+    tags: ["React Native", "Architecture", "TypeScript"],
+    takeaway:
+      "Organize by feature, keep navigation and data access at the edges, and enforce the boundaries with tooling. Consistency beats the perfect folder name.",
+    furtherReading: {
+      label: "Best Practices for Structuring Your React Native Projects",
+      url: "https://medium.com/@dhidroid/best-practices-for-structuring-your-react-native-projects-1f9552a6c781",
+      author: "Dhidroid",
+    },
+    sections: [
+      {
+        id: "organize-by-feature",
+        heading: "1. Organize by feature, not by file type",
+        paragraphs: [
+          "The default React Native structure - screens/, components/, hooks/, services/ - works for about three screens. After that, every change touches four folders and you spend more time navigating the tree than building.",
+          "Grouping by domain keeps a change local: features/expenses holds the screens, components, hooks, API calls and types for expenses. shared/ holds what genuinely crosses domains - buttons, formatters, the theme. When a feature is deleted, its whole folder goes with it.",
+        ],
+        code: {
+          filename: "src/",
+          language: "text",
+          snippet: `src/
+├── app/
+│   ├── navigation/      # stacks, tabs, deep links
+│   └── providers/       # theme, query client, auth
+├── features/
+│   ├── auth/
+│   │   ├── screens/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── api/
+│   │   └── types.ts
+│   └── expenses/
+├── shared/
+│   ├── ui/              # dumb, themed components
+│   ├── lib/             # formatters, helpers
+│   └── types/
+└── services/            # http client, storage, analytics`,
+        },
+      },
+      {
+        id: "keep-navigation-at-the-edge",
+        heading: "2. Keep navigation at the edge",
+        paragraphs: [
+          "Navigation is the one place that should know about every screen, so keep it out of the features. app/navigation owns the stack and tab definitions, and screens never import one another.",
+          "Type the route params once and reuse that type in every navigate call. Deep links, auth gating and modals live at the edge too, which makes it obvious what a screen can and cannot reach.",
+        ],
+      },
+      {
+        id: "put-the-api-behind-hooks",
+        heading: "3. Put the API layer behind hooks",
+        paragraphs: [
+          "A component should not know whether data comes from REST, GraphQL or a local cache. Wrap the client in typed functions, then expose them through query hooks per feature.",
+          "That gives one place to normalize errors, attach auth tokens and decide what is cached. When the backend changes, the diff stays inside the API module instead of spreading across screens.",
+        ],
+      },
+      {
+        id: "shared-ui-stays-dumb",
+        heading: "4. Shared UI stays dumb and small",
+        paragraphs: [
+          "Shared components should be predictable: props in, UI out, no data fetching and no business rules. Button, TextField, EmptyState, BottomSheet - small, themed and documented.",
+          "It is tempting to put \"just this one check\" inside a shared component. Resist it. A shared component with a domain rule becomes a dependency every feature has to understand.",
+        ],
+      },
+      {
+        id: "colocate-tests-types-and-fixtures",
+        heading: "5. Colocate tests, types and fixtures",
+        paragraphs: [
+          "Tests survive longer when they live beside the code they cover. A feature-level __tests__ folder with a couple of factories beats a distant test/ tree that nobody updates.",
+          "Types belong to the feature that owns the shape; only cross-feature types graduate to shared/types. Fixtures and mock servers live next to the tests that use them.",
+        ],
+      },
+      {
+        id: "enforce-the-structure",
+        heading: "6. Enforce the structure with tooling",
+        paragraphs: [
+          "A folder convention that only lives in a README decays in a month. Path aliases plus an import-boundary lint rule stop features from reaching into each other's internals and keep shared/ from importing features.",
+          "Then write the rule down: what goes in a feature, what goes in shared, and how a new feature is created. The structure that scales is the one a new teammate can follow without asking.",
+        ],
+      },
+    ],
+  },
   {
     slug: "offloading-heavy-analytics-to-web-workers",
     title: "Offloading Heavy Analytics to Web Workers in React & Next.js",

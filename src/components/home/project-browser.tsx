@@ -173,7 +173,6 @@ export function ProjectBrowser() {
               fill
               sizes="(min-width: 1024px) 45vw, 100vw"
               className="object-cover"
-              priority
             />
           </Link>
         </article>
