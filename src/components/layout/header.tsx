@@ -35,9 +35,9 @@ export function Header() {
           <img
             src="/icon.svg"
             alt=""
-            width={24}
-            height={24}
-            className="h-6 w-6 shrink-0 rounded-[6px]"
+            width={28}
+            height={28}
+            className="h-7 w-7 shrink-0"
           />
           <span className="truncate">{profile.name}</span>
           <span className="hidden font-mono text-[11px] font-medium uppercase tracking-label text-muted-foreground sm:inline">
