@@ -7,7 +7,12 @@ import { Chip } from "@/components/ui/chip";
 import { CodeBlock } from "@/components/blogs/code-block";
 import { JsonLd } from "@/components/json-ld";
 import { appCopy } from "@/content/appCopy";
-import { blogPostingSchema, breadcrumbSchema } from "@/lib/seo";
+import {
+  blogPostingSchema,
+  breadcrumbSchema,
+  ogImage,
+  xHandle,
+} from "@/lib/seo";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -28,6 +33,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    keywords: post.tags,
     alternates: { canonical: `/blogs/${post.slug}` },
     openGraph: {
       type: "article",
@@ -37,11 +43,14 @@ export async function generateMetadata({
       publishedTime: post.date,
       tags: post.tags,
       authors: ["Rahul S Kumar"],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
       description: post.excerpt,
+      creator: xHandle,
+      images: [ogImage.url],
     },
   };
 }
@@ -149,6 +158,31 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               </section>
             ))}
           </div>
+
+          {post.furtherReading && (
+            <aside className="surface-card mt-10 p-5">
+              <p className="label-mono-accent">{copy.furtherReading}</p>
+              <a
+                href={post.furtherReading.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-3 flex items-start justify-between gap-4"
+              >
+                <span>
+                  <span className="block text-[15px] font-semibold text-foreground transition-colors group-hover:text-accent">
+                    {post.furtherReading.label}
+                  </span>
+                  <span className="mt-1 block text-[13px] text-muted-foreground">
+                    by {post.furtherReading.author}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                  aria-hidden
+                />
+              </a>
+            </aside>
+          )}
 
           <div className="surface-card mt-12 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">

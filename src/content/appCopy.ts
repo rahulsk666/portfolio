@@ -49,7 +49,7 @@ export const appCopy = {
     label: "Experience & Background",
     title: "4+ Years Shipping Production Software",
     summary:
-      "Since 2022 I have built AI-enabled web and mobile products end to end: React and Next.js interfaces, FastAPI services, PostgreSQL data models and the design systems that keep teams moving. I currently freelance and am open to full-time roles, with a growing focus on forward-deployed engineering.",
+      "I'm Rahul S Kumar, a Full Stack Product Engineer. Since 2022 I have built AI-enabled web and mobile products end to end: React and Next.js interfaces, FastAPI services, PostgreSQL data models and the design systems that keep teams moving. I currently freelance and am open to full-time roles, with a growing focus on forward-deployed engineering.",
     resumeCta: "Request Resume PDF",
     educationTitle: "Education",
     certificationsTitle: "Certifications",
@@ -118,6 +118,7 @@ export const appCopy = {
     keyTakeaway: "Key Takeaway",
     nextArticle: "Next Article",
     readNext: "Read Next",
+    furtherReading: "Further Reading",
     copy: "Copy",
     copied: "Copied",
   },

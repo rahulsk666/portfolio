@@ -32,6 +32,8 @@ export function GET() {
     <link>${siteConfig.url}/blogs</link>
     <description>Practical notes on React, Next.js, backend systems and engineering leadership.</description>
     <language>en</language>
+    <copyright>© ${new Date().getFullYear()} Rahul S Kumar</copyright>
+    <lastBuildDate>${new Date(blogPosts[0].date).toUTCString()}</lastBuildDate>
     <atom:link href="${siteConfig.url}/feed.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>

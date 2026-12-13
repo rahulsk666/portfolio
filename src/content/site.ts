@@ -6,7 +6,7 @@ export const siteConfig = {
   role: "Full Stack Product Engineer",
   email: "rahulsunilkumar001@gmail.com",
   description:
-    "Rahul S Kumar is a Full Stack Product Engineer with 4+ years building production web and mobile products with React, Next.js, TypeScript, Python and PostgreSQL. Based in Kerala, India, open to remote roles.",
+    "Rahul S Kumar is a Full Stack Product Engineer with 4+ years building web and mobile products using React, Next.js, TypeScript, Python and PostgreSQL. Based in Kerala, open to remote roles.",
 };
 
 export const navLinks = [

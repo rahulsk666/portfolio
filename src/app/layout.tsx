@@ -8,11 +8,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { JsonLd } from "@/components/json-ld";
 import { siteConfig } from "@/content/site";
 import { appCopy } from "@/content/appCopy";
-import {
-  personSchema,
-  profilePageSchema,
-  websiteSchema,
-} from "@/lib/seo";
+import { personSchema, websiteSchema } from "@/lib/seo";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -53,8 +49,19 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
+  applicationName: siteConfig.name,
   category: "technology",
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
+  appleWebApp: {
+    capable: true,
+    title: siteConfig.name,
+    statusBarStyle: "black-translucent",
+  },
   robots: {
     index: true,
     follow: true,
@@ -142,7 +149,7 @@ export default function RootLayout({
           <Footer />
           <Toaster />
         </ThemeProvider>
-        <JsonLd data={[personSchema, websiteSchema, profilePageSchema]} />
+        <JsonLd data={[personSchema, websiteSchema]} />
       </body>
     </html>
   );

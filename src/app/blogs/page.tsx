@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { SectionLabel } from "@/components/section-label";
 import { BlogBrowser } from "@/components/blogs/blog-browser";
-import { NewsletterForm } from "@/components/blogs/newsletter-form";
+import { JsonLd } from "@/components/json-ld";
 import { blogPosts, totalReadTime } from "@/content/blogs";
 import { appCopy } from "@/content/appCopy";
+import { blogListSchema, breadcrumbSchema, ogImage } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Blogs",
@@ -16,6 +17,14 @@ export const metadata: Metadata = {
       "Practical notes on frontend performance, backend architecture and mentoring engineers.",
     url: "/blogs",
     type: "website",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blogs | Rahul S Kumar",
+    description:
+      "Practical notes on frontend performance, backend architecture and mentoring engineers.",
+    images: [ogImage.url],
   },
 };
 
@@ -56,7 +65,15 @@ export default function BlogsPage() {
       </div>
 
       <BlogBrowser />
-      <NewsletterForm />
+      <JsonLd
+        data={[
+          blogListSchema(blogPosts),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blogs", path: "/blogs" },
+          ]),
+        ]}
+      />
     </div>
   );
 }

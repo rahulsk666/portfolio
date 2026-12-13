@@ -7,7 +7,11 @@ import { getProject, projects } from "@/content/projects";
 import { appCopy } from "@/content/appCopy";
 import { SectionLabel } from "@/components/section-label";
 import { JsonLd } from "@/components/json-ld";
-import { breadcrumbSchema, caseStudySchema } from "@/lib/seo";
+import {
+  breadcrumbSchema,
+  caseStudySchema,
+  xHandle,
+} from "@/lib/seo";
 
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>;
@@ -28,13 +32,29 @@ export async function generateMetadata({
   return {
     title: `${project.title} Case Study`,
     description: project.description,
+    keywords: project.techStack,
     alternates: { canonical: `/work/${project.slug}` },
     openGraph: {
       type: "article",
       title: `${project.title} — ${project.subtitle} Case Study`,
       description: project.description,
       url: `/work/${project.slug}`,
-      images: [{ url: project.image, alt: project.imageAlt }],
+      authors: ["Rahul S Kumar"],
+      images: [
+        {
+          url: project.image,
+          width: 900,
+          height: 600,
+          alt: project.imageAlt,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${project.subtitle} Case Study`,
+      description: project.description,
+      creator: xHandle,
+      images: [project.image],
     },
   };
 }
