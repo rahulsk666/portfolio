@@ -18,8 +18,8 @@ export function Hero() {
             {copy.availability}
           </p>
 
-          <h1 className="mt-6 max-w-3xl gap-0 text-4xl font-bold leading-[1.3] tracking-tightest text-foreground sm:text-5xl lg:text-[62px]">
-            <span className="block min-h-[2.6em] sm:min-h-[1.3em]">
+          <h1 className="mt-6 max-w-3xl text-[34px] font-bold leading-[1.3] tracking-tightest text-foreground sm:text-5xl lg:text-[62px]">
+            <span className="block min-h-[1.3em]">
               <Typewriter words={copy.typewriterRoles} />
             </span>
             <span className="block">{copy.headlineSuffix}</span>
