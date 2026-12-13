@@ -1,24 +1,49 @@
 name: CI Checks
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: 1
+  NEXT_PUBLIC_EMAILJS_SERVICE_ID: ci_service_id
+  NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ci_template_id
+  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ci_public_key
 
 jobs:
   quality-checks:
     name: Lint, Typecheck & Build
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: "npm"
+
       - run: npm ci
+
       - run: npm run lint
+
       - run: npm run typecheck
+
+      - name: Restore Next.js build cache
+        uses: actions/cache@v4
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'next.config.ts', 'tailwind.config.ts', 'tsconfig.json') }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+
       - run: npm run build
-        env:
-          NEXT_PUBLIC_EMAILJS_SERVICE_ID: ci_service_id
-          NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: ci_template_id
-          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: ci_public_key
