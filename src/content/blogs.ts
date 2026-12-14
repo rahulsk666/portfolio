@@ -64,11 +64,6 @@ export const blogPosts: BlogPost[] = [
     ],
     hashnodeUrl:
       "https://rahulskumar.hashnode.dev/structuring-a-react-native-codebase-that-scales",
-    furtherReading: {
-      label: "Best Practices for Structuring Your React Native Projects",
-      url: "https://medium.com/@dhidroid/best-practices-for-structuring-your-react-native-projects-1f9552a6c781",
-      author: "Dhidroid",
-    },
     sections: [
       {
         id: "organize-by-feature",
