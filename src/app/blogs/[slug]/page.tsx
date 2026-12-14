@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -94,12 +95,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
         <div className="flex items-center gap-3">
-          <span
-            aria-hidden
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-muted font-mono text-[11px] font-medium text-foreground"
-          >
-            {copy.authorInitials}
-          </span>
+          <Image
+            src="/images/rahul.webp"
+            alt={copy.authorName}
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-full object-cover"
+          />
           <span>
             <span className="block text-sm font-medium text-foreground">
               {copy.authorName}
@@ -109,16 +111,34 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </span>
           </span>
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {post.tags.map((tag) => (
             <Chip key={tag}>{tag}</Chip>
           ))}
+          {post.hashnodeUrl && (
+            <a
+              href={post.hashnodeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md bg-lime/10 px-2.5 py-1 font-mono text-[11px] font-medium leading-none tracking-wide text-accent transition-colors hover:bg-lime/20"
+            >
+              {copy.hashnode}
+              <ArrowUpRight className="h-3 w-3" aria-hidden />
+            </a>
+          )}
         </div>
       </div>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="min-w-0">
           <div className="prose-portfolio space-y-10">
+            {post.intro && (
+              <div className="space-y-4">
+                {post.intro.map((paragraph) => (
+                  <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+                ))}
+              </div>
+            )}
             {post.sections.map((section) => (
               <section
                 key={section.id}
@@ -127,9 +147,42 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               >
                 <h2>{section.heading}</h2>
                 <div className="mt-3 space-y-4">
-                  {section.paragraphs.map((paragraph) => (
+                  {section.paragraphs?.map((paragraph) => (
                     <p key={paragraph.slice(0, 40)}>{paragraph}</p>
                   ))}
+                  {section.blocks?.map((block, blockIndex) => {
+                    if (block.type === "paragraph") {
+                      return <p key={blockIndex}>{block.text}</p>;
+                    }
+                    if (block.type === "list") {
+                      const items = block.items.map((item) => (
+                        <li key={item.slice(0, 40)}>{item}</li>
+                      ));
+                      return block.ordered ? (
+                        <ol
+                          key={blockIndex}
+                          className="list-decimal space-y-2 pl-5 text-[15px] leading-7 text-muted-foreground marker:text-accent"
+                        >
+                          {items}
+                        </ol>
+                      ) : (
+                        <ul
+                          key={blockIndex}
+                          className="list-disc space-y-2 pl-5 text-[15px] leading-7 text-muted-foreground marker:text-accent"
+                        >
+                          {items}
+                        </ul>
+                      );
+                    }
+                    return (
+                      <CodeBlock
+                        key={blockIndex}
+                        filename={block.code.filename}
+                        language={block.code.language}
+                        snippet={block.code.snippet}
+                      />
+                    );
+                  })}
                 </div>
                 {section.code && (
                   <CodeBlock

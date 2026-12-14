@@ -1,12 +1,20 @@
+export type BlogCodeBlock = {
+  filename: string;
+  language: string;
+  snippet: string;
+};
+
+export type BlogBlock =
+  | { type: "paragraph"; text: string }
+  | { type: "list"; items: string[]; ordered?: boolean }
+  | { type: "code"; code: BlogCodeBlock };
+
 export type BlogSection = {
   id: string;
   heading: string;
-  paragraphs: string[];
-  code?: {
-    filename: string;
-    language: string;
-    snippet: string;
-  };
+  paragraphs?: string[];
+  blocks?: BlogBlock[];
+  code?: BlogCodeBlock;
   stats?: { value: string; label: string }[];
 };
 
@@ -27,6 +35,8 @@ export type BlogPost = {
   tags: string[];
   featured?: boolean;
   takeaway: string;
+  intro?: string[];
+  hashnodeUrl?: string;
   furtherReading?: {
     label: string;
     url: string;
@@ -42,24 +52,47 @@ export const blogPosts: BlogPost[] = [
     excerpt:
       "A practical folder structure for React Native apps: feature modules, navigation boundaries, a typed API layer and where shared UI actually belongs.",
     category: "Frontend",
-    date: "2026-12-13",
-    dateLabel: "Dec 13, 2026",
-    readTime: 6,
+    date: "2026-12-14",
+    dateLabel: "Dec 14, 2026",
+    readTime: 9,
     tags: ["React Native", "Architecture", "TypeScript"],
     takeaway:
       "Organize by feature, keep navigation and data access at the edges, and enforce the boundaries with tooling. Consistency beats the perfect folder name.",
-    furtherReading: {
-      label: "Best Practices for Structuring Your React Native Projects",
-      url: "https://medium.com/@dhidroid/best-practices-for-structuring-your-react-native-projects-1f9552a6c781",
-      author: "Dhidroid",
-    },
+    intro: [
+      "Most React Native projects start with the same shape: a screens/ folder, a components/ folder, some hooks in hooks/, and API calls in services/. It is a perfectly fine shape for a three-screen app. Then the app grows. A screen needs a component that only it uses, a hook that only one feature needs, a type that only makes sense for one domain - and suddenly every change touches four unrelated folders. You spend more time navigating the tree than building.",
+      "The fix is not a more clever folder name. It is choosing boundaries that stay stable as the app grows, and then enforcing them so they do not decay. Here is the structure I reach for.",
+    ],
+    hashnodeUrl:
+      "https://rahulskumar.hashnode.dev/structuring-a-react-native-codebase-that-scales",
     sections: [
       {
         id: "organize-by-feature",
         heading: "1. Organize by feature, not by file type",
         paragraphs: [
-          "The default React Native structure - screens/, components/, hooks/, services/ - works for about three screens. After that, every change touches four folders and you spend more time navigating the tree than building.",
-          "Grouping by domain keeps a change local: features/expenses holds the screens, components, hooks, API calls and types for expenses. shared/ holds what genuinely crosses domains - buttons, formatters, the theme. When a feature is deleted, its whole folder goes with it.",
+          "The core idea: group code by the domain it serves, not by what kind of file it is.",
+        ],
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Why this works better than screens/ + components/ at scale:",
+          },
+          {
+            type: "list",
+            items: [
+              "A change stays local. Adding a field to the expense form touches features/expenses/ only. With type-based folders you edit a screen, two components, a hook and a service file that each live in different places.",
+              "Deletion is trivial. Delete features/expenses/ and you are done. With type-based folders you have to hunt down every orphaned piece.",
+              "Ownership is obvious. In a team, a feature folder maps naturally to a squad or a code owner. Reviews get easier because the diff usually stays inside one directory.",
+              "Onboarding gets faster. A new teammate can read one folder top to bottom and understand a whole slice of the product.",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "The important discipline is that a feature is self-contained. It can import from shared/ and services/, but it should not import from another feature. If two features genuinely need the same thing, that thing moves to shared/ or services/ - it does not get imported sideways.",
+          },
+          {
+            type: "paragraph",
+            text: "A useful rule of thumb for shared/: nothing enters it \"just in case\". A component or helper lives in the feature that uses it until a second feature needs it. Then it graduates. Premature sharing is how shared/ui/ ends up with forty components, half of which are used once.",
+          },
         ],
         code: {
           filename: "src/",
@@ -86,41 +119,404 @@ export const blogPosts: BlogPost[] = [
       {
         id: "keep-navigation-at-the-edge",
         heading: "2. Keep navigation at the edge",
-        paragraphs: [
-          "Navigation is the one place that should know about every screen, so keep it out of the features. app/navigation owns the stack and tab definitions, and screens never import one another.",
-          "Type the route params once and reuse that type in every navigate call. Deep links, auth gating and modals live at the edge too, which makes it obvious what a screen can and cannot reach.",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Navigation is the one place that legitimately knows about every screen, so it should sit at the edge of the app - in app/navigation/ - and nowhere else. Screens should never import other screens. A screen is a leaf; the navigator composes the tree.",
+          },
+          {
+            type: "paragraph",
+            text: "This pays off in three ways:",
+          },
+          {
+            type: "paragraph",
+            text: "Types stay in one place. Define your route params once and reuse them everywhere:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "app/navigation/types.ts",
+              language: "typescript",
+              snippet: `export type RootStackParamList = {
+  Tabs: undefined;
+  ExpenseDetails: { expenseId: string };
+  NewExpense: { categoryId?: string };
+};
+
+declare global {
+  namespace ReactNavigation {
+    interface RootParamList extends RootStackParamList {}
+  }
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "With the global declaration, navigation.navigate('ExpenseDetails', { expenseId }) is checked everywhere - no as any, no guessing what a route expects.",
+          },
+          {
+            type: "paragraph",
+            text: "Deep links and gating are visible. Auth gating, modal groups and deep link config all live at the edge, which makes it obvious what a screen can and cannot reach. If an unauthenticated user should never see ExpenseDetails, the conditional stack in the navigator is the one place that expresses that rule:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "app/navigation/RootNavigator.tsx",
+              language: "tsx",
+              snippet: `export function RootNavigator() {
+  const { isAuthenticated } = useAuth();
+
+  return (
+    <Stack.Navigator>
+      {isAuthenticated ? (
+        <Stack.Group>
+          <Stack.Screen name="Tabs" component={TabsNavigator} />
+          <Stack.Screen name="ExpenseDetails" component={ExpenseDetailsScreen} />
+          <Stack.Screen
+            name="NewExpense"
+            component={NewExpenseScreen}
+            options={{ presentation: 'modal' }}
+          />
+        </Stack.Group>
+      ) : (
+        <Stack.Screen name="SignIn" component={SignInScreen} />
+      )}
+    </Stack.Navigator>
+  );
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Screens stay reusable. Because a screen does not import its siblings, you can move it, test it in isolation, or render it under a different navigator (tabs vs stack) without edits.",
+          },
         ],
       },
       {
         id: "put-the-api-behind-hooks",
         heading: "3. Put the API layer behind hooks",
-        paragraphs: [
-          "A component should not know whether data comes from REST, GraphQL or a local cache. Wrap the client in typed functions, then expose them through query hooks per feature.",
-          "That gives one place to normalize errors, attach auth tokens and decide what is cached. When the backend changes, the diff stays inside the API module instead of spreading across screens.",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "A component should not know whether data comes from REST, GraphQL, a local cache or a mock. The way to guarantee that is to wrap the client in typed functions, then expose those functions through query hooks per feature.",
+          },
+          {
+            type: "paragraph",
+            text: "Start with the API module - plain functions, no React:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "features/expenses/api/expenses.ts",
+              language: "typescript",
+              snippet: `import { http } from '@/services/http';
+import type { Expense, NewExpense } from '../types';
+
+export async function fetchExpenses(): Promise<Expense[]> {
+  const res = await http.get('/expenses');
+  return res.data;
+}
+
+export async function createExpense(input: NewExpense): Promise<Expense> {
+  const res = await http.post('/expenses', input);
+  return res.data;
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Then the hooks:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "features/expenses/hooks/useExpenses.ts",
+              language: "typescript",
+              snippet: `import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { createExpense, fetchExpenses } from '../api/expenses';
+
+export function useExpenses() {
+  return useQuery({ queryKey: ['expenses'], queryFn: fetchExpenses });
+}
+
+export function useCreateExpense() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createExpense,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['expenses'] }),
+  });
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "The screen just calls useExpenses() and renders states - it never imports http:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "features/expenses/screens/ExpenseListScreen.tsx",
+              language: "tsx",
+              snippet: `export function ExpenseListScreen() {
+  const { data, isLoading, error } = useExpenses();
+
+  if (isLoading) return <Spinner />;
+  if (error) return <EmptyState title="Couldn't load expenses" />;
+  return <ExpenseList expenses={data ?? []} />;
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Why bother with the extra layer instead of calling the API in the component?",
+          },
+          {
+            type: "list",
+            items: [
+              "One place for auth, retries and error normalization. Attach tokens, map 401 to a sign-out, turn unknown errors into a typed AppError - all in services/http or the feature's API module.",
+              "Caching becomes deliberate. Query keys live next to the hooks that own them, so invalidation is predictable.",
+              "Backend changes stay contained. If the endpoint moves from REST to GraphQL, the diff is in api/expenses.ts. Screens do not change.",
+              "Testing is trivial. Mock the hook, not the network.",
+            ],
+          },
         ],
       },
       {
         id: "shared-ui-stays-dumb",
         heading: "4. Shared UI stays dumb and small",
-        paragraphs: [
-          "Shared components should be predictable: props in, UI out, no data fetching and no business rules. Button, TextField, EmptyState, BottomSheet - small, themed and documented.",
-          "It is tempting to put \"just this one check\" inside a shared component. Resist it. A shared component with a domain rule becomes a dependency every feature has to understand.",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Shared components should be predictable: props in, UI out. No data fetching, no navigation, no business rules.",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "shared/ui/Button.tsx",
+              language: "tsx",
+              snippet: `type ButtonProps = {
+  label: string;
+  onPress: () => void;
+  variant?: 'primary' | 'ghost';
+  disabled?: boolean;
+};
+
+export function Button({ label, onPress, variant = 'primary', disabled }: ButtonProps) {
+  const theme = useTheme();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ disabled }}
+      onPress={onPress}
+      disabled={disabled}
+      style={[styles.base, variantStyles[theme][variant]]}
+    >
+      <Text style={styles.label}>{label}</Text>
+    </Pressable>
+  );
+}
+
+// ...styles`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Button, TextField, EmptyState, BottomSheet - small, themed, documented, ideally with a story or a screenshot test each.",
+          },
+          {
+            type: "paragraph",
+            text: "It is tempting to put \"just this one check\" inside a shared component: hide the button when the user is not an admin, disable it when the expense is locked, format the amount as currency. Resist it. A shared component with a domain rule becomes a dependency every feature has to understand and work around. Every special case you add there is a condition someone else has to debug.",
+          },
+          {
+            type: "paragraph",
+            text: "Instead, keep the domain logic outside and pass the result in:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "features/expenses/components/RefundButton.tsx",
+              language: "tsx",
+              snippet: `export function RefundButton({ expense }: { expense: Expense }) {
+  const refund = useRefundExpense();
+  return (
+    <Button
+      label="Refund"
+      disabled={!expense.refundable || refund.isPending}
+      onPress={() => refund.mutate(expense.id)}
+    />
+  );
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "The rule: if a component needs to know what an Expense is, it belongs to the expenses feature, not to shared/ui.",
+          },
         ],
       },
       {
         id: "colocate-tests-types-and-fixtures",
         heading: "5. Colocate tests, types and fixtures",
-        paragraphs: [
-          "Tests survive longer when they live beside the code they cover. A feature-level __tests__ folder with a couple of factories beats a distant test/ tree that nobody updates.",
-          "Types belong to the feature that owns the shape; only cross-feature types graduate to shared/types. Fixtures and mock servers live next to the tests that use them.",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "Tests survive longer when they live beside the code they cover. A distant test/ tree sounds tidy, but in practice it drifts: files get renamed, screens change, and nobody updates the mirror image of the source tree. Colocation means the test moves when the code moves.",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "features/expenses/",
+              language: "text",
+              snippet: `features/expenses/
+├── screens/
+│   └── ExpenseListScreen.tsx
+├── hooks/
+├── api/
+├── __tests__/
+│   └── ExpenseListScreen.test.tsx
+├── __fixtures__/
+│   └── expenses.ts
+└── types.ts`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "A couple of factories beat a wall of inline mocks:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "features/expenses/__fixtures__/expenses.ts",
+              language: "typescript",
+              snippet: `import type { Expense } from '../types';
+
+export function makeExpense(overrides: Partial<Expense> = {}): Expense {
+  return {
+    id: 'exp_1',
+    title: 'Coffee',
+    amountCents: 450,
+    createdAt: '2026-01-01T00:00:00.000Z',
+    ...overrides,
+  };
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Now every test in the feature can do makeExpense({ refundable: false }) and only cares about the field that matters for that case.",
+          },
+          {
+            type: "paragraph",
+            text: "The same ownership rule applies to types: a type belongs to the feature that owns the shape. Only types that genuinely cross features - User, Money, pagination primitives - graduate to shared/types. A common mistake is a global types.ts that slowly becomes a second app: everything imports it, so every change ripples everywhere.",
+          },
+          {
+            type: "paragraph",
+            text: "Fixtures and mock servers follow the same logic: keep them next to the tests that use them, not in a central dumping ground.",
+          },
         ],
       },
       {
         id: "enforce-the-structure",
         heading: "6. Enforce the structure with tooling",
-        paragraphs: [
-          "A folder convention that only lives in a README decays in a month. Path aliases plus an import-boundary lint rule stop features from reaching into each other's internals and keep shared/ from importing features.",
-          "Then write the rule down: what goes in a feature, what goes in shared, and how a new feature is created. The structure that scales is the one a new teammate can follow without asking.",
+        blocks: [
+          {
+            type: "paragraph",
+            text: "A folder convention that only lives in a README decays in about a month. The structure has to be enforced by tools or it is just a suggestion.",
+          },
+          {
+            type: "paragraph",
+            text: "Step one: path aliases. No ../../../shared/ui/Button chains:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "tsconfig.json",
+              language: "json",
+              snippet: `{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] }
+  }
+}`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Metro does not read tsconfig.json, so mirror it in Babel:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: "babel.config.js",
+              language: "javascript",
+              snippet: `module.exports = {
+  presets: ['module:@react-native/babel-preset'],
+  plugins: [
+    ['module-resolver', { root: ['./src'], alias: { '@': './src' } }],
+  ],
+};`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Step two: import boundaries. Path aliases make imports short - which makes it just as short to import a feature's internals from another feature. A lint rule closes that door. With eslint-plugin-boundaries:",
+          },
+          {
+            type: "code",
+            code: {
+              filename: ".eslintrc.cjs",
+              language: "javascript",
+              snippet: `module.exports = {
+  plugins: ['boundaries'],
+  settings: {
+    'boundaries/elements': [
+      { type: 'app', pattern: 'src/app/*' },
+      { type: 'feature', pattern: 'src/features/*', capture: ['feature'] },
+      { type: 'shared', pattern: 'src/shared/*' },
+      { type: 'service', pattern: 'src/services/*' },
+    ],
+  },
+  rules: {
+    'boundaries/element-types': [
+      'error',
+      {
+        default: 'disallow',
+        rules: [
+          { from: 'app', allow: ['feature', 'shared', 'service'] },
+          {
+            from: 'feature',
+            allow: ['shared', 'service', ['feature', { feature: '\${from.feature}' }]],
+          },
+          { from: 'shared', allow: [] },
+          { from: 'service', allow: [] },
+        ],
+      },
+    ],
+  },
+};`,
+            },
+          },
+          {
+            type: "paragraph",
+            text: "Now features/auth importing features/expenses/api fails CI, and shared/ui importing a feature fails too. The dependency graph is enforced, not hoped for.",
+          },
+          {
+            type: "paragraph",
+            text: "Step three: write the rule down. A short docs/architecture.md with three answers:",
+          },
+          {
+            type: "list",
+            ordered: true,
+            items: [
+              "What goes in a feature?",
+              "What goes in shared/ (and what does not)?",
+              "How is a new feature created - steps, or a generator?",
+            ],
+          },
+          {
+            type: "paragraph",
+            text: "If you have those three answers, a new teammate can add a feature without asking anyone. That is what \"scales\" actually means: the structure is followed by default, by people who were not in the room when it was designed.",
+          },
         ],
       },
     ],

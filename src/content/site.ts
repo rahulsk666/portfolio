@@ -1,4 +1,11 @@
-import { Github, Instagram, Linkedin, Mail, Twitter } from "lucide-react";
+import {
+  BookOpen,
+  Github,
+  Instagram,
+  Linkedin,
+  Mail,
+  Twitter,
+} from "lucide-react";
 
 export const siteConfig = {
   name: "Rahul S Kumar",
@@ -35,6 +42,12 @@ export const socialLinks = [
     href: "https://x.com/RahulSunilKuma3",
     icon: Twitter,
     handle: "@RahulSunilKuma3",
+  },
+  {
+    label: "Hashnode",
+    href: "https://rahulskumar.hashnode.dev/",
+    icon: BookOpen,
+    handle: "rahulskumar",
   },
   {
     label: "Instagram",
